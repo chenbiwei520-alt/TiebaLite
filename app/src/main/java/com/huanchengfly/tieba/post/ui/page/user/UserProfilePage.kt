@@ -52,7 +52,6 @@ import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Surface
-import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.basic.VerticalDivider
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -397,69 +396,80 @@ fun UserProfilePage(
                     )
                 },
                 actions = {
-                    if (uiState.isRequestingFollow) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.sizeIn(minWidth = 40.dp, minHeight = 40.dp),
-                            strokeWidth = 2.5.dp
-                        )
-                    } else if (onActionClicked != null && !isSelf) {
-                        // 自己主页的「编辑资料」挪进 ⋮ 菜单；关注/取消关注仍是顶栏动作
-                        TextButton(
-                            text = if (userProfile.following) {
-                                stringResource(id = R.string.button_unfollow)
-                            } else {
-                                stringResource(id = R.string.button_follow)
-                            },
-                            onClick = onActionClicked
-                        )
-                    }
-
-                    ClickMenu(
-                        menuContent = {
-                            TextMenuItem(
-                                text = R.string.btn_refresh,
-                                onClick = viewModel::onRefresh
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (uiState.isRequestingFollow) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.sizeIn(minWidth = 40.dp, minHeight = 40.dp),
+                                strokeWidth = 2.5.dp
                             )
-                            if (isSelf && onActionClicked != null) {
-                                TextMenuItem(
-                                    text = R.string.menu_edit_info,
-                                    onClick = onActionClicked
+                        } else if (onActionClicked != null && !isSelf) {
+                            // 自己主页的「编辑资料」挪进 ⋮ 菜单；关注/取消关注仍是顶栏动作。
+                            // 纯 icon 胶囊与 ⋮ 同源同动效：加号=添加关注，对勾=已关注（点击取关）。
+                            GlassTopBarScrollIcon(
+                                onClick = onActionClicked,
+                                isContentScrolled = { scrollBehavior.state.contentOffset < 0f },
+                                backdrop = barBlurBackdrop,
+                            ) {
+                                Icon(
+                                    imageVector = if (userProfile.following) AppIcons.Ok else AppIcons.Add,
+                                    contentDescription = stringResource(
+                                        id = if (userProfile.following) {
+                                            R.string.button_unfollow
+                                        } else {
+                                            R.string.button_follow
+                                        }
+                                    ),
                                 )
                             }
-                            if (!isSelf) {
-                                if (account != null) {
+                        }
+
+                        ClickMenu(
+                            menuContent = {
+                                TextMenuItem(
+                                    text = R.string.btn_refresh,
+                                    onClick = viewModel::onRefresh
+                                )
+                                if (isSelf && onActionClicked != null) {
                                     TextMenuItem(
-                                        text = R.string.chat_send_message,
-                                        onClick = {
-                                            navigator.navigate(
-                                                Destination.Chat(
-                                                    peerUid = uid,
-                                                    peerName = userProfile.nickname ?: userProfile.name,
-                                                    peerPortrait = userProfile.portrait,
-                                                )
-                                            )
-                                        }
+                                        text = R.string.menu_edit_info,
+                                        onClick = onActionClicked
                                     )
                                 }
-                                val isInBlackList = blockState == UserBlockState.Blacklisted
-                                val isInWhiteList = blockState == UserBlockState.Whitelisted
-                                TextMenuItem (
-                                    text = if (isInBlackList) R.string.title_remove_black else R.string.title_add_black,
-                                    onClick = viewModel::onUserBlacklisted
-                                )
-                                TextMenuItem(
-                                    text = if (isInWhiteList) R.string.title_remove_white else R.string.title_add_white,
-                                    onClick = viewModel::onUserWhitelisted
-                                )
-                                if (permList != null) {
-                                    TextMenuItem(text = R.string.menu_ban_user, onClick = permissionDialogState::show)
+                                if (!isSelf) {
+                                    if (account != null) {
+                                        TextMenuItem(
+                                            text = R.string.chat_send_message,
+                                            onClick = {
+                                                navigator.navigate(
+                                                    Destination.Chat(
+                                                        peerUid = uid,
+                                                        peerName = userProfile.nickname ?: userProfile.name,
+                                                        peerPortrait = userProfile.portrait,
+                                                    )
+                                                )
+                                            }
+                                        )
+                                    }
+                                    val isInBlackList = blockState == UserBlockState.Blacklisted
+                                    val isInWhiteList = blockState == UserBlockState.Whitelisted
+                                    TextMenuItem (
+                                        text = if (isInBlackList) R.string.title_remove_black else R.string.title_add_black,
+                                        onClick = viewModel::onUserBlacklisted
+                                    )
+                                    TextMenuItem(
+                                        text = if (isInWhiteList) R.string.title_remove_white else R.string.title_add_white,
+                                        onClick = viewModel::onUserWhitelisted
+                                    )
+                                    if (permList != null) {
+                                        TextMenuItem(text = R.string.menu_ban_user, onClick = permissionDialogState::show)
+                                    }
                                 }
-                            }
-                        },
-                        glassBackdrop = barBlurBackdrop,
-                        isContentScrolled = { scrollBehavior.state.contentOffset < 0f },
-                        content = MoreMenuItem,
-                    )
+                            },
+                            glassBackdrop = barBlurBackdrop,
+                            isContentScrolled = { scrollBehavior.state.contentOffset < 0f },
+                            content = MoreMenuItem,
+                        )
+                    }
                 },
                 bottomContent = {
                     // 官方玻璃标签行：钉在顶栏 bottomContent，玻璃采样走 GlassTopAppBar

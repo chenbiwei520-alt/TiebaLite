@@ -254,7 +254,7 @@ val MainDestination.miuixIcon: ImageVector
     get() = when(this) {
         MainDestination.Home -> AppIcons.HomeFill
         MainDestination.Explore -> AppIcons.All
-        MainDestination.Notification -> AppIcons.NotificationFill
+        MainDestination.Notification -> AppIcons.NotificationReminders
         MainDestination.User -> AppIcons.ContactsCircle
     }
 
@@ -747,7 +747,7 @@ private fun MainNavigationSuite(
  *
  * Floating glass capsule that samples the page behind it, with the library's own drag-follow
  * indicator, press feedback and show/hide transition. Replaces the previous self-built
- * `LiquidBottomTabs`; the official component has no badge slot, so the notification count rides
+ * Kyant-based bottom bar; the official component has no badge slot, so the notification count rides
  * along in the item's [GlassNavigationItem.contentDescription] for accessibility instead.
  *
  * Placement per the library spec: full width with a 24.dp horizontal inset, the bar handling its

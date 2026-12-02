@@ -138,10 +138,6 @@ miuix-squircle = { module = "top.yukonga.miuix.kmp:miuix-squircle", version.ref 
 # Navigation runtime: NavDisplay + NavTransitions.expansion() (component-as-page expansion).
 miuix-nav = { module = "top.yukonga.miuix.kmp:miuix-nav", version.ref = "miuix" }
 
-# Kyant0 AndroidLiquidGlass backdrop (https://github.com/Kyant0/AndroidLiquidGlass) — powers the
-# liquid-glass bottom bar: drawBackdrop effects plus rememberCombinedBackdrop multi-layer capture
-# (page + accent-tinted icon copy), which miuix-blur has no primitive for. AGSL-based: API 33+.
-
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-gif = { module = "io.coil-kt.coil3:coil-gif", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }

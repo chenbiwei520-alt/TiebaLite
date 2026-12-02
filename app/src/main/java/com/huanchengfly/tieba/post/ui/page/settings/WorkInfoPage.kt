@@ -36,9 +36,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.ui.miuix.miuixLayerBackdrop
 import com.huanchengfly.tieba.post.ui.miuix.rememberMiuixBarBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop as kyantLayerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop as kyantRememberLayerBackdrop
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.utils.overScrollVertical
 import com.huanchengfly.tieba.post.ui.common.theme.compose.onNotNull
 import com.huanchengfly.tieba.post.ui.widgets.compose.BackNavigationIcon
 import com.huanchengfly.tieba.post.ui.widgets.compose.CenterAlignedTopAppBar
@@ -67,8 +65,6 @@ fun WorkInfoPage(
     val pagerState = rememberPagerState { workers.size }
     // Feeds the liquid glass fill of the tab row's pills
     val tabBackdrop = rememberMiuixBarBackdrop()
-    // 底栏同款液态玻璃走 Kyant 捕获：只包内容区，顶栏在外面采样。
-    val glassBackdrop = if (isRuntimeShaderSupported()) kyantRememberLayerBackdrop() else null
 
     MyScaffold(
         topBar = {
@@ -94,14 +90,7 @@ fun WorkInfoPage(
             state = pagerState,
             modifier = Modifier
                 .fillMaxSize()
-                .miuixLayerBackdrop(tabBackdrop)
-                .then(
-                    if (glassBackdrop != null) {
-                        Modifier.kyantLayerBackdrop(glassBackdrop)
-                    } else {
-                        Modifier
-                    }
-                ),
+                .miuixLayerBackdrop(tabBackdrop),
             contentPadding = paddingValues,
             beyondViewportPageCount = 1,
             verticalAlignment = Alignment.Top,

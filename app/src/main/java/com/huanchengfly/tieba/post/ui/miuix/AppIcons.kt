@@ -52,6 +52,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Location
 import top.yukonga.miuix.kmp.icon.symbol.Lock
 import top.yukonga.miuix.kmp.icon.symbol.More
 import top.yukonga.miuix.kmp.icon.symbol.Notes
+import top.yukonga.miuix.kmp.icon.symbol.NotificationReminders
 import top.yukonga.miuix.kmp.icon.symbol.Notifications
 import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.icon.symbol.OpenWithOtherApp
@@ -160,6 +161,7 @@ object AppIcons {
     val More: ImageVector by lazy { MiuixIcons.Symbol.More.toImageVector() }
     val NotesOutline: ImageVector by lazy { MiuixIcons.Symbol.Notes.toImageVector() }
     val NotificationFill: ImageVector by lazy { MiuixIcons.Symbol.Notifications.toImageVector() }
+    val NotificationReminders: ImageVector by lazy { MiuixIcons.Symbol.NotificationReminders.toImageVector() }
     val Ok: ImageVector by lazy { MiuixIcons.Symbol.Ok.toImageVector() }
     val OpenWithOtherApp: ImageVector by lazy { MiuixIcons.Symbol.OpenWithOtherApp.toImageVector() }
     val PageUp: ImageVector by lazy { MiuixIcons.Symbol.PageUp.toImageVector() }

@@ -326,9 +326,6 @@ dependencies {
     // Continuous corners for every rounded surface in the app (cards, chips, thumbs, bars).
     implementation(libs.miuix.squircle)
     implementation(libs.miuix.nav)
-    // Kyant0 AndroidLiquidGlass backdrop: liquid-glass bottom bar with rememberCombinedBackdrop
-    // multi-layer capture (page + accent icon copy). AGSL-based; gated by
-    // isRuntimeShaderSupported() so API 24-32 devices fall back to the flat bar.
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.service)
     implementation(libs.androidx.lifecycle.viewModel.compose)

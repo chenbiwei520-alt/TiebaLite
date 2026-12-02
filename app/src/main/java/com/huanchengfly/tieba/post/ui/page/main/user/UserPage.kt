@@ -76,39 +76,40 @@ private val UserPageHorizontalPadding = 16.dp
 
 private val UserMenuIconEndPadding = 8.dp
 
-private val UserAvatarSize = 88.dp
+private val UserAvatarSize = 56.dp
 
 @Composable
 private fun UserHeaderPlaceholder(modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier
-            .padding(horizontal = 4.dp, vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(UserAvatarSize)
-                .placeholder(shape = CircleShape),
-        )
-        Spacer(modifier = Modifier.width(20.dp))
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            MiuixText(
-                text = "",
-                style = MiuixTheme.textStyles.title2,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .placeholder(),
+                    .size(UserAvatarSize)
+                    .placeholder(shape = CircleShape),
             )
-            MiuixText(
-                text = "",
-                style = MiuixTheme.textStyles.footnote1,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .placeholder(),
-            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                MiuixText(
+                    text = "",
+                    style = MiuixTheme.textStyles.title2,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .placeholder(),
+                )
+                MiuixText(
+                    text = "",
+                    style = MiuixTheme.textStyles.footnote1,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .placeholder(),
+                )
+            }
         }
     }
 }
@@ -129,52 +130,55 @@ private fun StatCardPlaceholder(modifier: Modifier = Modifier) {
 }
 
 /**
- * Large avatar header: avatar at the start, name / colored intro / UID stacked next to it.
+ * Account card header (Xiaomi account app style): one group card holding the round avatar,
+ * the name / UID stack and a trailing chevron; the whole card taps through to profile.
  */
 @Composable
 private fun UserHeader(
     modifier: Modifier = Modifier,
     userName: String,
-    userIntro: String?,
     avatar: String?,
     uid: Long,
 ) {
-    Row(
-        modifier = modifier.padding(horizontal = 4.dp, vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
     ) {
-        Avatar(
-            data = avatar,
-            size = UserAvatarSize,
-            contentDescription = stringResource(id = R.string.desc_user_avatar),
-        )
-
-        Spacer(modifier = Modifier.width(20.dp))
-
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            MiuixText(
-                text = userName,
-                style = MiuixTheme.textStyles.title1,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Avatar(
+                data = avatar,
+                size = UserAvatarSize,
+                contentDescription = stringResource(id = R.string.desc_user_avatar),
             )
 
-            MiuixText(
-                text = userIntro ?: stringResource(id = R.string.tip_no_intro),
-                style = MiuixTheme.textStyles.headline1,
-                color = MiuixTheme.colorScheme.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Spacer(modifier = Modifier.width(16.dp))
 
-            MiuixText(
-                text = "UID $uid",
-                style = MiuixTheme.textStyles.footnote1,
-                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                MiuixText(
+                    text = userName,
+                    style = MiuixTheme.textStyles.title2,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+
+                MiuixText(
+                    text = "UID $uid",
+                    style = MiuixTheme.textStyles.footnote1,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Icon(
+                imageVector = AppIcons.ChevronForward,
+                contentDescription = null,
+                tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                modifier = Modifier.size(20.dp),
             )
         }
     }
@@ -361,7 +365,6 @@ fun UserPage(viewModel: UserViewModel = viewModel()) {
                                 navigator.navigateDebounced(Destination.UserProfile(uid = account.uid))
                             },
                             userName = account.nickname ?: account.name,
-                            userIntro = account.intro?.takeUnless { it.isEmpty() },
                             avatar = remember { StringUtil.getAvatarUrl(account.portrait) },
                             uid = account.uid,
                         )

@@ -63,9 +63,7 @@ import top.yukonga.miuix.kmp.glass.GlassMotion
 import com.huanchengfly.tieba.post.ui.miuix.LocalLiquidGlassBackdrop
 import com.huanchengfly.tieba.post.ui.miuix.miuixLayerBackdrop
 import com.huanchengfly.tieba.post.ui.miuix.rememberMiuixBarBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop as kyantLayerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop as kyantRememberLayerBackdrop
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.utils.overScrollVertical
 import com.huanchengfly.tieba.post.ui.common.FadedVisibility
 import com.huanchengfly.tieba.post.ui.icons.RegularExpression
 import com.huanchengfly.tieba.post.ui.widgets.compose.BackNavigationIcon
@@ -466,8 +464,6 @@ private fun <T> BlockListScaffold(
     }
     // Feeds the liquid glass fill of the tab row's pills
     val tabBackdrop = rememberMiuixBarBackdrop()
-    // 底栏同款液态玻璃走 Kyant 捕获：只包内容区，顶栏在外面采样。
-    val glassBackdrop = if (isRuntimeShaderSupported()) kyantRememberLayerBackdrop() else null
 
     MyScaffold(
         topBar = {
@@ -514,14 +510,7 @@ private fun <T> BlockListScaffold(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier
-                .miuixLayerBackdrop(tabBackdrop)
-                .then(
-                    if (glassBackdrop != null) {
-                        Modifier.kyantLayerBackdrop(glassBackdrop)
-                    } else {
-                        Modifier
-                    }
-                ),
+                .miuixLayerBackdrop(tabBackdrop),
             key = { it },
             userScrollEnabled = !selectMode
         ) { index ->

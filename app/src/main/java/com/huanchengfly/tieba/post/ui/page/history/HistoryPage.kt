@@ -69,9 +69,7 @@ import com.huanchengfly.tieba.post.ui.miuix.SquircleCornerRadius
 import com.huanchengfly.tieba.post.ui.miuix.SquircleShape
 import com.huanchengfly.tieba.post.ui.miuix.miuixLayerBackdrop
 import com.huanchengfly.tieba.post.ui.miuix.rememberMiuixBarBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop as kyantLayerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop as kyantRememberLayerBackdrop
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.utils.overScrollVertical
 import com.huanchengfly.tieba.post.ui.ForumAvatarSharedBoundsKey
 import com.huanchengfly.tieba.post.ui.ForumTitleSharedBoundsKey
 import com.huanchengfly.tieba.post.ui.common.FadedVisibility
@@ -182,8 +180,6 @@ fun HistoryPage(
     val pagerState = rememberPagerState { tabs.size }
     // Feeds the liquid glass fill of the tab row's pills
     val tabBackdrop = rememberMiuixBarBackdrop()
-    // 底栏同款液态玻璃走 Kyant 捕获：只包内容区，顶栏在外面采样，不会采到自己。
-    val glassBackdrop = if (isRuntimeShaderSupported()) kyantRememberLayerBackdrop() else null
 
     MyScaffold(
         topBar = {
@@ -265,14 +261,7 @@ fun HistoryPage(
                 modifier = Modifier.onCase(!selectMode) {
                     nestedScroll(scrollBehavior.nestedScrollConnection)
                 }
-                    .miuixLayerBackdrop(tabBackdrop)
-                    .then(
-                        if (glassBackdrop != null) {
-                            Modifier.kyantLayerBackdrop(glassBackdrop)
-                        } else {
-                            Modifier
-                        }
-                    ),
+                    .miuixLayerBackdrop(tabBackdrop),
                 key = { it },
                 userScrollEnabled = !selectMode
             ) { index ->
