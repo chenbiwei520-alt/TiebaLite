@@ -68,6 +68,8 @@ cd TiebaLite
 
 - [Huanchengfly/TiebaLite](https://github.com/Huanchengfly/TiebaLite) — 原始项目
 - [0ranko0P/TiebaLite](https://github.com/0ranko0P/TiebaLite) — 本仓库的直接上游
+- [makise2060/FluxTie](https://github.com/makise2060/FluxTie) — 贴吧三方客户端 with Material Design
+- [HuanCheng65/Oolong](https://github.com/HuanCheng65/Oolong) — 清爽逛吧
 - [miuix](https://github.com/miuix-kotlin-multiplatform/miuix) — HyperOS 设计语言 Compose 多平台组件库
 - [Starry-OvO/aiotieba](https://github.com/Starry-OvO/aiotieba) — Asynchronous I/O Client for Baidu Tieba
 - [n0099/tbclient.protobuf](https://github.com/n0099/tbclient.protobuf) — 百度贴吧客户端 Protocol Buffers 定义文件合集
